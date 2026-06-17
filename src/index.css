@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 text-slate-300 font-body antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(168, 85, 247, 0.16), transparent),
+      radial-gradient(ellipse 60% 50% at 100% 10%, rgba(34, 211, 238, 0.1), transparent);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-heading text-white tracking-wide;
+  }
+
+  ::selection {
+    background: rgba(168, 85, 247, 0.4);
+    color: #fff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #06070d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #22d3ee, #a855f7);
+    border-radius: 99px;
+    border: 2px solid #06070d;
+  }
+}
+
+@layer components {
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(100deg, #22d3ee 0%, #a855f7 55%, #e93cac 100%);
+  }
+
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(100deg, #67e8f9, #22d3ee 60%, #3b82f6);
+  }
+
+  /* Glass card */
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl shadow-card;
+  }
+
+  /* Neon framed card with hover lift */
+  .panel {
+    @apply relative rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01]
+           backdrop-blur-xl transition-all duration-300;
+  }
+  .panel:hover {
+    @apply border-neon-violet/40 shadow-neon-violet -translate-y-1;
+  }
+
+  /* Section eyebrow label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-heading font-semibold uppercase
+           tracking-[0.3em] text-neon-cyan;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-heading
+           font-semibold uppercase tracking-wider text-sm transition-all duration-300
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan/60;
+  }
+  .btn-primary {
+    @apply btn text-ink-950 shadow-neon;
+    background-image: linear-gradient(100deg, #22d3ee, #a855f7);
+  }
+  .btn-primary:hover {
+    @apply brightness-110 -translate-y-0.5 shadow-neon-cyan;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 text-white hover:border-neon-cyan/60 hover:bg-white/5;
+  }
+
+  /* Tag / chip */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5
+           px-3 py-1 text-xs font-medium text-slate-300;
+  }
+
+  /* Animated conic ring border (wrap around avatars/cards) */
+  .ring-conic {
+    position: relative;
+  }
+  .ring-conic::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(from 0deg, #22d3ee, #a855f7, #e93cac, #22d3ee);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spin 6s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@layer utilities {
+  /* Faint animated grid background layer */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* Shimmer sweep used on stats numbers */
+  .shimmer-text {
+    background: linear-gradient(90deg, #fff 0%, #a855f7 25%, #22d3ee 50%, #fff 75%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  .clip-slant {
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+}
